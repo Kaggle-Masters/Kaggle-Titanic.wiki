@@ -97,6 +97,7 @@ After the base model, we are adding decision trees sequentially. We are boosting
 ![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/ffc94524-201b-445e-a74c-f7e5b12873ec)
 
 Lets work mathematical algorithm with the example step by step:
+
 Let’s examine first our dataset: While our independent features are experience and degree, dependent feature (output feature) is salary. 
 So what is the first input that is actually required for gradient boosting? 
 
@@ -112,9 +113,10 @@ Inputs:
 2-) Differentiable Loss Function: Loss function can be different from regression problem and for classification problem it can be different. For regression problems we can have Mean-Square 
 
 Error function. The only condition is loss function should be differentiable. We can provide any loss function with respect to the different kinds of problems.
+
 3-) Number of Trees: How many number of trees you want in gradient boosting algorithm.
 
-Let’s go through the psudo algorithm.
+Let’s go through the pseudo algorithm.
 
 Step 1: 
 Initializing model with a constant value. 
@@ -135,25 +137,36 @@ So we need to find out ŷ (gamma) value in a such way that summation value in lo
 ![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/ff6a8b6f-dedd-4bea-9ae8-b579c7b7b2ad)
 
 ***He uses 1/n as ½**
-Loss is = sum of  ½ [ yi- ŷ] 
+
+Loss is = sum of  ½ [ yi- ŷ] -->
+
  ½ (50000 – ŷ) ^2 +  ½ (70000 - ŷ) ^2 +  ½ (60000 - ŷ) ^2
 
 If we want to find out predicted value we need to take first order of derivative. We want find gamma (ŷ) value that minimizes this loss and when we minimize the loss, we find the gradient descent (trying to find the slope of the loss)
-= 2/2 * (50 – ŷ) (0-1) + 2/2 /(70 – ŷ) (0-1)+ 2/2 (60- ŷ)(0-1)
-Ŷ-50 + ŷ – 70 + ŷ – 60 =0  3 ŷ = 180   
+
+= 2/2 * (50 – ŷ) (0-1) + 2/2 /(70 – ŷ) (0-1)+ 2/2 (60- ŷ)(0-1)-->
+
+Ŷ-50 + ŷ – 70 + ŷ – 60 =0 --> 3 ŷ = 180  -->
+
 ŷ = 60000  
+
 We have initialized the model with the constant value. 60000 is the constant value (ŷ)  of the base model.
+
 Step 2: 
+
 m = 1 (m is number of trees)
 
 ![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/029e666b-4870-44a2-b744-9b1ed2bd5ddf)
 
-Now we will compute pseudo residuals (pseudo errors)
+Now we will compute pseudo residuals (pseudo errors);
 
 ![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/d7fabd0e-5076-4636-a6aa-524396566043)
 
-This formula means derivative of loss y ,  f of xi  when we were calculating constant value our f(x) is f0(X). 
-Soooo -
+This formula means derivative of loss y ,  f of xi --> 
+
+when we were calculating constant value our f(x) is f0(X). 
+
+Soooo -->
 Suppose we erase summation so our Loss function  = ½ (y- ŷ) 
 
 Derivative of this loss function -  
@@ -164,5 +177,7 @@ This
 ![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/851e7ce9-d180-4631-bdf8-4917d9278b1c)is actually the same as 
 ![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/0a6ee9fb-7bcb-4d79-988f-bbfa6c57c848)
 
+
+What we are doing is we are calculating error by subtracting y – ŷ (which is salary - ŷ)
 
 
