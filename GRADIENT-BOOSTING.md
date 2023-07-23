@@ -1,6 +1,13 @@
 
 ***
 Gradient boosting is typically used with decision trees (especially CART trees) of fixed size as a base learners. Gradient boosting method improves the quality of fit of each base learner.
+
+References:
+
+Gradient Boosting Intuition: https://www.youtube.com/watch?v=Nol1hVtLOSg
+
+Gradient Boosting Algorithm : https://www.youtube.com/watch?v=Oo9q6YtGzvc&t=19s
+
 ***
 
 # Gradient Boosting
@@ -21,12 +28,17 @@ Remember whenever I give my training dataset the output will only be 75. This is
 
 ![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/226f64a7-ede0-4d1d-aa77-928e25401658)
 
-Second step in decision tree:
-To compute the pseudo residuals (errors). Why do we call pseudo is because in order to compute errors we basically use a loss function. Based on the method we opt for we will then compute the residual errors. 
+**Second step in decision tree:**
+
+To compute the pseudo residuals (errors). 
+
+Why do we call pseudo is because in order to compute errors we basically use a loss function. Based on the method we opt for, we will then compute the residual errors. 
 
 In regression we have MSE or Root MSE, in classifications we have log loss, hinge loss etc.
 
-In this example, we will assume that our loss function is simple and we will use (actual value – prediction value) [this is just a made up loss function. There is no such function. We are using to understand how the boosting is working]
+In this example, we will assume that our loss function is simple and we will use (actual value – prediction value) 
+
+[this is just a made up loss function. There is no such function. We are using to understand how the boosting is working]
 
 ![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/24eea533-5d9c-4af8-a132-258d5dea7bc1)
 
