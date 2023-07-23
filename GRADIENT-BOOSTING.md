@@ -180,4 +180,47 @@ This
 
 What we are doing is we are calculating error by subtracting y – ŷ (which is salary - ŷ)
 
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/f3121abc-5226-4ee7-870f-9ea27e31a28e)
+
+Now we will create a decision tree -->
+
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/27a360bf-15c5-4b0d-9bc4-a62bac3803fe)
+
+So what this says is that our dependent feature now is pseudo residuals (not ŷ) and our independent features will remain same (experience and degree)
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/f3bed3c9-76a6-4d16-bc47-5822c8c5d4c4)
+
+Compare 3 step with the beginning 
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/dda8d0ff-14a8-42d1-adac-3d20df8f0c14)
+
+See the equation is almost the same but in 3 we have 
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/9f666e92-63a5-49f8-ac0d-fc75761faf00)instead of gamma ![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/cc620f1f-689c-4409-a079-c401ebf4736a)
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/8d7b68ec-0ff8-4126-bfab-9f13dd1e878f)this is the previous model output ( pseudo residuals) 
+
+Suppose after base model, we have a created a decision tree with residuals.
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/af748a6d-977a-4bd0-958a-ae63f50f6416)
+
+This particular equation says we have to find out gamma which is ŷ (which minimizes this loss).
+
+What is this particular loss?
+
+
+= Ʃ ½ (yi – (60 + γ (=which is actually ŷ) ) ^2
+So we need to minimize this. And repeat over
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/76f3ff32-e7f0-4616-8533-7aa3b5d210ff)
+
+= ŷ (60) + pseudo residuals (-10) *  γ (learning rate) (0,1)
+
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/d8b6eafa-b564-4934-86dd-ea0727f9efd3)
+
+Then this will continue until we find the best fit.
+
+
+
 
