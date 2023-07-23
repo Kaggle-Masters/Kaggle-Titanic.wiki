@@ -54,26 +54,38 @@ So if we past the independent feature once again, we will be having R2 feature.
 ![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/59201473-17d4-4848-b9cd-f62779b8b052)
 
 We made up the R2 values, there was no calculation.
- We still do not know how to compute salary. Now, suppose we pass particular experience and degree value to base model and decision tree. 
 
-However, if we substract r2 from ŷ, we will be making error of overfitting. We should have generalized model which has low variance and low bias. 
+We still do not know how to compute salary. Now, suppose we pass particular experience and degree value to base model and decision tree. 
 
-if we substract R2 from ŷ, I will have low bias but high variance, because when I change into the train dataset Salary figures might give different results.
+However, if we subtract r2 from ŷ, we will be making error of overfitting. We should have generalized model which has low variance and low bias. 
+
+if we subtract R2 from ŷ, I will have low bias but high variance, because when I change into the train dataset Salary figures might give different results.
+
 To prevent that there  needs to be a Learning Rate. LR is in between [0,1]
+
 When we add that we will be adding a learning rate and R2 value. 
 
 Lets say LR is 0,1
 
-= ŷ + LR * (R2)   75 +[0,1 * -23 ]  75 – 2,3 = 72,7
+= ŷ + LR * (R2) -->  
+
+75 +[0,1 * -23 ] --> 
+
+75 – 2,3 = 72,7
 
 Still there is a huge difference between 72,7 and 50K. So we require to pass this data to another decision tree.
 
 So the generic formula is 
 
-F(x) = h0(x) [base model] + L1* h1(x) + L2 * h2(x) + … + Ln * hn(x) 
-F(x)  =  Ʃ n i=1 Li*hi(x)
+F(x) = h0(x) [base model] + L1* h1(x) + L2 * h2(x) + … + Ln * hn(x) 
 
-We are adding sequential decision trees based on the residuals that are we are getting. By that after some time the residuals will also be decreasing up till some decision tree will be going.
+-->
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/2a90c7cc-970f-41e1-88d1-2642b7690148)
+
+We are adding sequential decision trees based on the residuals that are we are getting. 
+
+By that after some time the residuals will also be decreasing up till some decision tree will be going.
 
 Our main aim is to basically to reduce this residual amounts. 
 After the base model, we are adding decision trees sequentially. We are boosting.
