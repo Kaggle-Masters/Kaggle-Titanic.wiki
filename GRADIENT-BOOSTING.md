@@ -6,7 +6,7 @@ References:
 
 StatQuest Gradient Boost Part 1 (of 4): Regression Main Ideas :  https://www.youtube.com/watch?v=3CC4N4z3GJc
 
- 
+ StatQuest Gradient Boost Part 2 (of 4): Regression Details : https://www.youtube.com/watch?v=2xudPOBz-vs
 
 Krish Naik's Gradient Boosting Intuition: https://www.youtube.com/watch?v=Nol1hVtLOSg
 
@@ -15,9 +15,60 @@ Krish Naik's Gradient Boosting Algorithm : https://www.youtube.com/watch?v=Oo9q6
 ***
 # StatQuest Gradient Boosting
 
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/65ad4776-1fce-43d5-8bf3-66b46b3f6a41)
 
+When Gradient Boost is used to Predict a continues value, like Weight, we say that we are using Gradient Boost for Regression.
 
+Using Gradient Boost for Regression is different from doing Linear Regression, while two methods are related, do not get them confused.
 
+If you are familiar with AdaBoost, then a lot of Gradient Boost will seem very similar.
+
+Gradient Boost starts by making a single leaf, instead of a tree or stump.
+
+This leaf represents an initial guess for the Dependent variable ( Weights) of all of the samples.
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/fd5c2a3b-8007-40ea-aa22-122e309e55f9)
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/92086475-1dd4-425a-99d6-6093a6dd66b5)
+
+When trying to predict continues value like Weight, the first guess is the average value.
+
+Then gradient boost builds a tree. This tree is based on errors made by the previous tree.
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/1bed725b-7925-425e-b5c2-90c3808788d1)
+
+In this example, we will build trees up to four leaves but not larger. 
+
+In practice people often set the maximum number of leaves to be between 8 to 32.
+
+As such, Gradient Boost builds fixed sized trees based on the previous tree’s errors but unlike Adaboost, each tree can be larger than a stump.
+
+Furthermore, like AdaBoost, Gradient Boost scales the trees. However, Gradient Boost scales all trees by the same amount. 
+
+Then Gradient Boost builds another  tree based on the errors made by the previous tree. And it scales the tree. 
+
+The Gradient Boost continues to build trees in this fashion until it has made the number of trees you asked for, or additional trees fail to improve the fit.
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/62df1e7a-bf23-4e4e-956a-54eb61bae35c)
+
+Lets use this training data to predict Weight.
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/50f3eaf1-1f58-419a-84a8-e8ad8bb62a7d)
+
+The first thing we do is the calculate the average Weight = 71,2
+
+This is the first attempt at predicting everyone’s weight.
+Next thing we do is build a tree based on the errors from the first tree.
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/d0225114-888a-420f-9ab8-eb8af19a859e)
+
+The errors that the previous tree made are the differences between the Observed Weight.
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/729d849c-f493-4f16-ae4d-94c70f67e314)
+
+The term Pseudo Residuals is based on Linear Regression, where the difference between the observed values and the Predicted values results in Residuals.
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/40334d23-8936-444e-816f-e5a737215677)
 
 
 
@@ -28,6 +79,23 @@ Krish Naik's Gradient Boosting Algorithm : https://www.youtube.com/watch?v=Oo9q6
 ## How Gradient Boosting Works by Example
 
 ![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/5ac620e5-37e9-4d90-913e-e38c2714e562)
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/b51a5ecd-3bcc-45aa-aad0-2426739c8088)
+
+Based on the Pseudo Residuals we will build a tree using height, favorite colour and gender to predict the residuals.
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/1b9c225c-e283-4aaf-b794-01a84906c496)
+
+Remember, we are only allowing up to four leaves. When using a larger data set, it is common to allow anywhere from 8 to 32.
+
+By restricting the total number of leaves, we get fewer leaves than residuals. As a result, two rows of data go to the same leaf.
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/73cfd5cb-d80f-47c3-a527-7dbfbc5511f3)
+
+We replace these residuals with their average.  (-14.2 + -15.2 ) / 2 and (1.8+5.8) / 2  
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/15695743-e922-4d8d-b75d-98b26d03a8eb)
+
 
 ***First step in decision tree***: Construct a base model
 
