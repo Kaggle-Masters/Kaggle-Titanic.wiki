@@ -15,6 +15,8 @@ Krish Naik's Gradient Boosting Algorithm : https://www.youtube.com/watch?v=Oo9q6
 ***
 # StatQuest Gradient Boosting
 
+## Main Ideas
+
 ![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/65ad4776-1fce-43d5-8bf3-66b46b3f6a41)
 
 When Gradient Boost is used to Predict a continues value, like Weight, we say that we are using Gradient Boost for Regression.
