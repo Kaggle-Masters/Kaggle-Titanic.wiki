@@ -72,6 +72,100 @@ The term Pseudo Residuals is based on Linear Regression, where the difference be
 
 ![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/40334d23-8936-444e-816f-e5a737215677)
 
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/1c471641-4d7c-4809-90bb-3e95b46195b2)
+
+Based on the Pseudo Residuals we will build a tree using height, favorite colour and gender to predict the residuals.
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/eecd9649-46a7-44f9-8779-fe796c28003b)
+
+Remember, we are only allowing up to four leaves. When using a larger data set, it is common to allow anywhere from 8 to 32.
+
+By restricting the total number of leaves, we get fewer leaves than residuals. As a result, two rows of data go to the same leaf.
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/236bb4cc-80ee-4fa9-9e87-d0d084b66714)
+
+We replace these residuals with their average.  (-14.2 + -15.2 ) / 2 and (1.8+5.8) / 2  
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/90c966c0-16b9-431d-a0e1-3b6b506dec8f)
+
+Now we can combine the original leaf with the new tree to make a new Prediction of an individual’s Weight from the training data. But if we combine the predicted weight and the new residuals we get the same weight. This is not good. 
+
+The model fits the training data too well. 
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/da53c852-5496-4de7-9235-d0e1de2cc9f3)
+
+In other words, we have low bias but very high variance. This is not good…
+
+
+Gradient Boost deals with this problem by using a Learning rate to scale the contribution from the new tree.
+The Learning Rate is a value between 0 and 1.
+
+Let’s set the learning rate to 0,1.
+
+Now the second prediction 71.2 + (0.1 * 16.8) = 72.9
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/7aff7daf-46b3-47fa-ae36-684289cc24f0)
+
+In other words, scaling the tree by the learning rate results in a small step in the right direction.
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/a6a9e677-4249-4cda-b0bc-d5fd44e8a1ac)
+
+So lets built another tree so we can take anther small step in the right direction.
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/794106dd-e197-446f-98c5-eee372451691)
+
+
+So lets built another tree so we can take anther small step in the right direction.
+
+The new tree 
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/0feb0063-9c57-408d-a056-e6dc4bb6265c)
+
+Note: In this example, branches are same. However, the trees can be different each time.
+
+Just like before, since multiple samples ended up in these leaves, we just replace the residuals with their averages. 
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/f607a23e-f42b-40a0-8e48-c902863357af)
+
+Now we can combine the new tree with the previous tree and the initial leaf..
+
+Note that we scale all the trees by the learning rate, which we set to 0.1 and add everything together. .
+
+Lets make a new prediction from training data.
+
+Just like before we start with initial prediction [71.2] and then add scaled amount from the first tree [0.1 * 16.8] and the scaled amount of the second tree [0.1 * 15.1]
+
+71.2 + (0.1 * 16.8) + (0.1 * 15.1) = 74.4
+
+This is another stem closer to the observed weight. 
+Lets calculate the new residuals.
+
+![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/cd2e0453-5335-419d-adba-65e63c7565ed)
+
+Each time we add a tree to the prediction, the residuals get smaller. 
+
+We keep adding trees until we reach the maximum specified or adding additional trees does not significantly reduce the size of the Residuals.
+
+In summary, when gradient boost is used for regression, we start with a leaf that is the average value of the variable we want to predict.
+
+Then we add a tree based on the Residuals, the difference between the observed values and the predicted values. 
+
+And we scale the trees contribution to the final prediction with a learning rate. 
+
+## Regression Details
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 # Krish Naik's Gradient Boosting
