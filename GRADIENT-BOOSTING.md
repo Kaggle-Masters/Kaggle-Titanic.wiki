@@ -4,13 +4,24 @@ Gradient boosting is typically used with decision trees (especially CART trees) 
 
 References:
 
-Gradient Boosting Intuition: https://www.youtube.com/watch?v=Nol1hVtLOSg
+StatQuest Gradient Boost Part 1 (of 4): Regression Main Ideas :  https://www.youtube.com/watch?v=3CC4N4z3GJc
 
-Gradient Boosting Algorithm : https://www.youtube.com/watch?v=Oo9q6YtGzvc&t=19s
+ 
+
+Krish Naik's Gradient Boosting Intuition: https://www.youtube.com/watch?v=Nol1hVtLOSg
+
+Krish Naik's Gradient Boosting Algorithm : https://www.youtube.com/watch?v=Oo9q6YtGzvc&t=19s
 
 ***
+# StatQuest Gradient Boosting
 
-# Gradient Boosting
+
+
+
+
+
+
+# Krish Naik's Gradient Boosting
 
 ![image](https://github.com/Kaggle-Masters/Kaggle-Titanic/assets/96684213/8878d319-1c5d-4bd8-bc6c-c393486b4df8)
 
